@@ -1,6 +1,7 @@
 // Enviamos la petición al archivo PHP//Desde html
-const myModal = new bootstrap.Modal(document.getElementById("mymodal"));
+
 const contenedorModal = document.getElementById("textoModal");
+/* const tituloModal=document.getElementById("tituloModal") */
 
 //Variables html
 const usuario = document.getElementById("usuario");
@@ -14,7 +15,7 @@ function llamar_categorias() {
   fetch("../PHP/Clases/llamarRol.php")
     .then((respuesta) => respuesta.json())
     .then((roles) => {
-   
+  
       //roles cadena de texto que se convierte en un objeto JSON
       const selectRol = document.getElementById("rol");
       roles.forEach((rol) => {
@@ -51,13 +52,16 @@ document
   })
     .then((respuesta) => respuesta.json()) // Leemos la respuesta como JSON
     .then((datos) => { 
+      console.log(datos)
       
-      contenedorModal.innerHTML=` <h5 class="modal-title">Bienvenido a help Desk</h5>`
+    
+/*       tituloModal.textContent=` ¡Bienvenido a Help Desk!` */
       contenedorModal.innerHTML = `<p>${datos.mensaje}</p>`;
       myModal.show();
       
 
       localStorage.setItem("usuario",datos.usuario)
+      localStorage.setItem("id_usuario",datos.id_usuario)
 
          // Espera 3 segundos y luego redirige
     setTimeout(() => {
@@ -69,8 +73,9 @@ document
       // Aquí puedes mostrar un mensaje en tu HTML si quieres
     })
     .catch((error) => {
-       contenedorModal.innerHTML=` <h5 class="modal-title">Usuario no encontrado</h5>`
+     /*  tituloModal.textContent=` ¡Usuario y/o contraseña incorrecto!` */
       contenedorModal.innerHTML = `<p>No se encontro al usuario${error}</p>`;
       myModal.show();
     });
 }
+

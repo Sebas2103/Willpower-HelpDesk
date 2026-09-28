@@ -17,6 +17,6 @@ class db_conexion
             die("La conexión ha fallado: " . mysqli_connect_error());
         }
         /* 
-        echo "¡Conexión exitosa!";; */
+        echo "¡Conexión exitosa!"; */
     }
 };

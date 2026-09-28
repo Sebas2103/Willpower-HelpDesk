@@ -559,8 +559,15 @@ html, body {
 
 .form-card__footer {
   margin: 1.75rem 0 0;
-  font-size: 0.82rem;
-  color: var(--color-text-muted);
+  border-top: 3px solid var(--color-accent);
+  border-radius: 0 0 8px 8px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 5px 18px rgba(28, 43, 54, 0.12);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text);
+  line-height: 1.5;
+  padding: 14px 16px;
   text-align: center;
 }
 
