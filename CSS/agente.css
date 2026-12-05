@@ -1,0 +1,223 @@
+/* ============================================================
+   Willpower Helpdesk - Estilos adicionales del Coordinador
+   Se carga DESPUÉS de personal.css y reutiliza sus variables.
+   ============================================================ */
+
+/* ---------- Resumen ---------- */
+
+.bloque-resumen {
+  margin-top: 32px;
+}
+
+.resumen-estados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.resumen-alertas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.tarjeta-resumen {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px;
+  border: 1px solid var(--borde);
+  border-top: 4px solid var(--azul);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+}
+
+.tarjeta-resumen__numero {
+  color: var(--azul-oscuro);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.tarjeta-resumen__etiqueta {
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Colores por estado (coinciden con las etiquetas de la tabla) */
+.tarjeta-resumen--nuevo       { border-top-color: #265e98; }
+.tarjeta-resumen--clasificado { border-top-color: #946d16; }
+.tarjeta-resumen--asignado    { border-top-color: #6a3db5; }
+.tarjeta-resumen--en-proceso  { border-top-color: #14717d; }
+.tarjeta-resumen--resuelto    { border-top-color: #277143; }
+.tarjeta-resumen--cerrado     { border-top-color: #6b7280; }
+.tarjeta-resumen--alerta      { border-top-color: #b23a3f; }
+
+.tarjeta-resumen--alerta .tarjeta-resumen__numero {
+  color: #b23a3f;
+}
+
+/* ---------- Pestañas de "Por gestionar" ---------- */
+
+#pestanas-gestion .nav-link {
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+#pestanas-gestion .nav-link.active {
+  color: var(--azul-oscuro);
+}
+
+#pestanas-gestion .contador-tickets {
+  margin-left: 6px;
+  padding: 2px 9px;
+  font-size: 0.75rem;
+}
+
+.tabla-gestion {
+  min-width: 700px;
+}
+
+/* ---------- Filtros ---------- */
+
+.filtros-tickets {
+  display: grid;
+  grid-template-columns: 2fr repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.filtros-tickets .campo-formulario {
+  margin-bottom: 0;
+}
+
+/* ---------- Marcas dentro de la tabla ---------- */
+
+.marca-paciente {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: #fdebea;
+  color: #b23a3f;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.texto-sin-asignar {
+  color: var(--texto-suave);
+  font-style: italic;
+}
+
+/* Botones de acción dentro de las filas y del modal */
+.btn-accion {
+  border: 1px solid var(--azul);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--azul);
+  padding: 5px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.btn-accion:hover {
+  background: var(--azul-claro);
+}
+
+.acciones-ticket {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1000px) {
+  .filtros-tickets {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .filtros-tickets {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   Estilos usados por el panel del Agente
+   ============================================================ */
+
+.filtros-agente {
+  max-width: 360px;
+  margin-bottom: 8px;
+}
+
+.filtros-agente .campo-formulario {
+  margin-bottom: 0;
+}
+
+.siguiente-ticket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 16px;
+  padding: 18px 22px;
+  border-left: 4px solid var(--turquesa);
+  border-radius: 0 var(--radio) var(--radio) 0;
+  background: #dff4f7;
+}
+
+.siguiente-ticket .etiqueta-seccion {
+  margin-bottom: 4px;
+}
+
+.siguiente-ticket__titulo {
+  margin-bottom: 2px;
+  color: var(--azul-oscuro);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.siguiente-ticket .texto-secundario {
+  margin-bottom: 0;
+}
+
+@media (max-width: 520px) {
+  .siguiente-ticket {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ---------- Badge "Nuevo" y fila resaltada ---------- */
+
+.badge-nuevo {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: #1a56db;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.fila-nueva {
+  background-color: #eff6ff;
+}
+
+.fila-nueva:hover {
+  background-color: #dbeafe;
+}

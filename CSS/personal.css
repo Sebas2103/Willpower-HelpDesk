@@ -1,3 +1,7 @@
+/* ============================================================
+   Willpower Helpdesk - Estilos del rol Personal
+   ============================================================ */
+
 :root {
   --azul-oscuro: #12304a;
   --azul: #1769aa;
@@ -18,16 +22,13 @@
 
 body {
   min-width: 320px;
+  min-height: 100vh;
   margin: 0;
+  padding-left: 248px;
   background: var(--fondo);
   color: var(--texto);
   font-family: "Segoe UI", sans-serif;
   line-height: 1.5;
-}
-
-body {
-  min-height: 100vh;
-  padding-left: 248px;
 }
 
 button,
@@ -40,6 +41,34 @@ textarea {
 button {
   cursor: pointer;
 }
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 8px;
+  color: var(--azul-oscuro);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+
+h2 {
+  margin-bottom: 5px;
+  color: var(--azul-oscuro);
+  font-size: 1.35rem;
+}
+
+h3 {
+  margin-bottom: 18px;
+  color: var(--azul-oscuro);
+  font-size: 1.05rem;
+}
+
+/* ---------- Encabezado y menú lateral ---------- */
 
 .encabezado-principal {
   background: var(--azul-oscuro);
@@ -147,6 +176,19 @@ button {
   text-transform: uppercase;
 }
 
+.marca-sistema__distintivo {
+  border: 1px solid rgba(119, 201, 210, 0.55);
+  border-radius: 4px;
+  color: #a9dce2;
+  padding: 3px 6px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 .usuario-navegacion {
   display: flex;
   align-items: center;
@@ -172,71 +214,13 @@ button {
   background: rgba(255, 255, 255, 0.1);
 }
 
+/* ---------- Contenido principal ---------- */
+
 .contenido-principal {
   flex: 1;
   width: min(1180px, calc(100% - 40px));
   margin: 0 auto;
   padding: 46px 0 60px;
-}
-
-.pie-pagina {
-  border-top: 1px solid var(--borde);
-  background: var(--azul-oscuro);
-  color: #ffffff;
-}
-
-.pie-pagina__contenido {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: min(1180px, calc(100% - 40px));
-  min-height: 92px;
-  margin: 0 auto;
-  gap: 24px;
-}
-
-.logo-footer {
-  display: inline-flex;
-  align-items: center;
-  flex: 0 0 auto;
-  gap: 10px;
-  color: inherit;
-  text-decoration: none;
-}
-
-.logo-footer__imagen {
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
-}
-
-.logo-footer__fuego {
-  font-size: 1.35rem;
-  line-height: 1;
-}
-
-.logo-footer__nombre {
-  display: grid;
-  line-height: 1.1;
-}
-
-.logo-footer__nombre span {
-  color: #9cc7d2;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.pie-pagina__texto,
-.pie-pagina__copyright {
-  margin: 0;
-  color: #b8cbd5;
-  font-size: 0.82rem;
-}
-
-.pie-pagina__copyright {
-  color: #8faab8;
-  text-align: right;
 }
 
 .cabecera-panel,
@@ -248,13 +232,6 @@ button {
   gap: 20px;
 }
 
-.contenido-principal {
-  flex: 1;
-  width: min(1180px, calc(100% - 40px));
-  margin: 0 auto;
-  padding: 46px 0 60px;
-}
-
 .etiqueta-seccion {
   margin: 0 0 7px;
   color: var(--turquesa);
@@ -262,32 +239,6 @@ button {
   font-weight: 700;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-}
-
-h1,
-h2,
-h3,
-p {
-  margin-top: 0;
-}
-
-h1 {
-  margin-bottom: 8px;
-  color: var(--azul-oscuro);
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.1;
-}
-
-h2 {
-  margin-bottom: 5px;
-  color: var(--azul-oscuro);
-  font-size: 1.35rem;
-}
-
-h3 {
-  margin-bottom: 18px;
-  color: var(--azul-oscuro);
-  font-size: 1.05rem;
 }
 
 .texto-introduccion,
@@ -327,6 +278,14 @@ h3 {
 .btn-primario:hover {
   background: #0f568e;
 }
+
+.btn-primario:disabled {
+  background: #8fb7d6;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ---------- Tabla de tickets ---------- */
 
 .seccion-tickets {
   margin-top: 38px;
@@ -420,56 +379,76 @@ h3 {
   border-bottom: 0;
 }
 
-.etiqueta-prioridad,
+.fila-vacia {
+  padding: 22px 12px;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.btn-ver-detalle {
+  border: 0;
+  background: transparent;
+  color: var(--azul);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 5px 0;
+}
+
+.btn-ver-detalle:hover {
+  color: var(--turquesa);
+  text-decoration: underline;
+}
+
+/* ---------- Etiquetas de prioridad (usan data-prioridad) ---------- */
+
+.etiqueta-prioridad {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.etiqueta-prioridad[data-prioridad="Crítica"],
+.etiqueta-prioridad[data-prioridad="critica"] {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.etiqueta-prioridad[data-prioridad="Alta"],
+.etiqueta-prioridad[data-prioridad="alta"] {
+  background-color: #ffeeba;
+  color: #856404;
+  border: 1px solid #ffeeba;
+}
+
+.etiqueta-prioridad[data-prioridad="Media"],
+.etiqueta-prioridad[data-prioridad="media"] {
+  background-color: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+.etiqueta-prioridad[data-prioridad="Baja"],
+.etiqueta-prioridad[data-prioridad="baja"] {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+/* ---------- Etiquetas de estado ---------- */
+
 .etiqueta-estado {
   display: inline-block;
-  border-radius: 4px;
-  padding: 4px 8px;
+  border-radius: 20px;
+  padding: 4px 10px;
   font-size: 0.78rem;
   font-weight: 700;
-}
-
-.ticket-prioridad--urgente,
-.ticket-prioridad--alta,
-.ticket-prioridad--media,
-.ticket-prioridad--baja {
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.ticket-prioridad--urgente {
-  background: rgba(197, 33, 33, 0.05);
-  box-shadow: inset 3px 0 0 #c52121;
-}
-
-.ticket-prioridad--alta {
-  background: rgba(234, 112, 18, 0.06);
-  box-shadow: inset 3px 0 0 #ea7012;
-}
-
-.ticket-prioridad--media {
-  background: rgba(244, 181, 32, 0.06);
-  box-shadow: inset 3px 0 0 #f4b520;
-}
-
-.ticket-prioridad--baja {
-  background: rgba(22, 143, 159, 0.05);
-  box-shadow: inset 3px 0 0 #168f9f;
-}
-
-.etiqueta-prioridad.ticket-prioridad--urgente,
-.etiqueta-prioridad.ticket-prioridad--alta {
-  background: #fdebea;
-  color: #b23a3f;
-}
-
-.etiqueta-prioridad.ticket-prioridad--media {
-  background: #fff4d9;
-  color: #946d16;
-}
-
-.etiqueta-prioridad.ticket-prioridad--baja {
-  background: #e8f6f8;
-  color: #14717d;
+  background: #edf1f3;
+  color: #4b5f70;
 }
 
 .etiqueta-estado--nuevo {
@@ -487,20 +466,9 @@ h3 {
   color: #6a3db5;
 }
 
-.etiqueta-estado--proceso {
+.etiqueta-estado--en-proceso {
   background: #e5f3f5;
   color: #14717d;
-}
-
-.fila-vacia {
-  padding: 22px 12px;
-  color: var(--texto-suave);
-  text-align: center;
-}
-
-.etiqueta-estado--abierto {
-  background: #e8f0fb;
-  color: #265e98;
 }
 
 .etiqueta-estado--resuelto {
@@ -508,19 +476,12 @@ h3 {
   color: #277143;
 }
 
-.btn-ver-detalle {
-  border: 0;
-  background: transparent;
-  color: var(--azul);
-  font-size: 0.84rem;
-  font-weight: 700;
-  padding: 5px 0;
+.etiqueta-estado--cerrado {
+  background: #e5e7eb;
+  color: #374151;
 }
 
-.btn-ver-detalle:hover {
-  color: var(--turquesa);
-  text-decoration: underline;
-}
+/* ---------- Cuadro de ayuda ---------- */
 
 .resumen-ayuda {
   display: flex;
@@ -555,29 +516,7 @@ h3 {
   font-size: 0.9rem;
 }
 
-.modal {
-  width: min(560px, calc(100% - 32px));
-  max-height: calc(100vh - 32px);
-  overflow-y: auto;
-  border: 0;
-  border-radius: var(--radio);
-  box-shadow: 0 20px 60px rgba(18, 48, 74, 0.25);
-  padding: 28px;
-}
-
-.modal::backdrop,
-.modal-detalle::before {
-  background: rgba(18, 48, 74, 0.56);
-}
-
-.btn-cerrar-modal {
-  border: 0;
-  background: transparent;
-  color: var(--texto-suave);
-  font-size: 1.8rem;
-  line-height: 1;
-  padding: 2px 6px;
-}
+/* ---------- Formularios ---------- */
 
 .formulario-ticket,
 .formulario-comentario {
@@ -644,63 +583,26 @@ h3 {
   background: var(--fondo);
 }
 
-.modal-detalle[hidden] {
-  display: none;
-}
+/* ---------- Detalle del ticket (dentro del modal de Bootstrap) ---------- */
 
-.modal-detalle {
-  position: fixed;
-  z-index: 10;
-  inset: 0;
-  overflow-y: auto;
-  padding: 32px 16px;
-}
-
-.modal-detalle::before {
-  position: fixed;
-  z-index: -1;
-  inset: 0;
-  content: "";
-}
-
-.modal-detalle__contenido {
-  width: min(900px, 100%);
-  margin: 0 auto;
-  border-radius: var(--radio);
-  background: var(--superficie);
-  box-shadow: 0 20px 60px rgba(18, 48, 74, 0.25);
-  padding: 28px;
-}
-
-.detalle-resumen {
-  display: grid;
-  grid-template-columns: 2fr repeat(4, 1fr);
-  gap: 16px;
-  margin-top: 26px;
-  border: 1px solid var(--borde);
-  border-radius: 7px;
-  padding: 16px;
-}
-
-.detalle-resumen > div {
-  display: grid;
-  align-content: start;
-  gap: 4px;
-}
-
-.detalle-resumen__etiqueta {
-  color: var(--texto-suave);
-  font-size: 0.75rem;
+.detalle-ticket__titulo {
+  margin-bottom: 15px;
+  color: var(--texto);
+  font-size: 1.25rem;
   font-weight: 700;
-  text-transform: uppercase;
 }
 
-.detalle-grid {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 34px;
-  margin-top: 30px;
+.detalle-ticket__descripcion {
+  padding: 14px;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  background: #f8f9fa;
+  color: #495057;
+  line-height: 1.5;
+  white-space: pre-wrap;
 }
+
+/* Historial de estados y comentarios (para la siguiente etapa) */
 
 .linea-tiempo,
 .lista-comentarios {
@@ -768,6 +670,177 @@ h3 {
   margin-top: 12px;
 }
 
+.chat-ticket {
+  margin-top: 22px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.chat-ticket__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--borde);
+  background: #f5f8fa;
+}
+
+.chat-ticket__encabezado h5 {
+  margin: 0;
+  color: var(--azul-oscuro);
+  font-size: 1rem;
+}
+
+.chat-ticket__actualizar {
+  border: 0;
+  background: transparent;
+  color: var(--azul);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.chat-ticket__mensajes {
+  display: grid;
+  max-height: 260px;
+  gap: 10px;
+  overflow-y: auto;
+  padding: 14px;
+}
+
+.chat-ticket__mensaje {
+  justify-self: start;
+  width: min(90%, 520px);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 9px 12px;
+  background: #f7f9fb;
+}
+
+.chat-ticket__mensaje--propio {
+  justify-self: end;
+  border-color: #c8e3f2;
+  background: #eaf5fb;
+}
+
+.chat-ticket__detalle {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--azul-oscuro);
+  font-size: 0.75rem;
+}
+
+.chat-ticket__detalle time,
+.chat-ticket__aviso {
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+}
+
+.chat-ticket__mensaje p,
+.chat-ticket__vacio {
+  margin: 5px 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.chat-ticket__vacio {
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.chat-ticket__aviso {
+  margin: 0;
+  padding: 0 14px 10px;
+}
+
+.chat-ticket__formulario {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 12px;
+  border-top: 1px solid var(--borde);
+}
+
+.chat-ticket__formulario textarea {
+  flex: 1;
+  min-width: 0;
+  resize: vertical;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 9px 10px;
+}
+
+.chat-ticket__formulario .btn-primario {
+  padding: 9px 14px;
+}
+
+/* ---------- Pie de página ---------- */
+
+.pie-pagina {
+  border-top: 1px solid var(--borde);
+  background: var(--azul-oscuro);
+  color: #ffffff;
+}
+
+.pie-pagina__contenido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1180px, calc(100% - 40px));
+  min-height: 92px;
+  margin: 0 auto;
+  gap: 24px;
+}
+
+.logo-footer {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.logo-footer__imagen {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.logo-footer__fuego {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.logo-footer__nombre {
+  display: grid;
+  line-height: 1.1;
+}
+
+.logo-footer__nombre span {
+  color: #9cc7d2;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pie-pagina__texto,
+.pie-pagina__copyright {
+  margin: 0;
+  color: #b8cbd5;
+  font-size: 0.82rem;
+}
+
+.pie-pagina__copyright {
+  color: #8faab8;
+  text-align: right;
+}
+
+/* ---------- Utilidades ---------- */
+
 .texto-solo-lector {
   position: absolute;
   width: 1px;
@@ -776,6 +849,8 @@ h3 {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
 }
+
+/* ---------- Responsive ---------- */
 
 @media (max-width: 760px) {
   body {
@@ -820,15 +895,6 @@ h3 {
     justify-content: center;
   }
 
-  .detalle-resumen,
-  .detalle-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .detalle-grid {
-    gap: 28px;
-  }
-
   .pie-pagina__contenido {
     align-items: flex-start;
     flex-direction: column;
@@ -852,16 +918,12 @@ h3 {
     padding-top: 30px;
   }
 
-  .seccion-tickets,
-  .modal,
-  .modal-detalle__contenido {
+  .seccion-tickets {
     padding: 20px;
   }
 
   .seccion-cabecera,
-  .campos-en-linea,
-  .detalle-resumen,
-  .detalle-grid {
+  .campos-en-linea {
     grid-template-columns: 1fr;
   }
 
@@ -874,53 +936,4 @@ h3 {
     width: 100%;
     justify-content: space-between;
   }
-}
-/* Estilos generales para las etiquetas de prioridad */
-.etiqueta-prioridad {
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  display: inline-block;
-  text-align: center;
-  text-transform: capitalize;
-}
-
-/* Estilo base para la etiqueta de prioridad */
-.etiqueta-prioridad {
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  display: inline-block;
-  text-align: center;
-}
-
-/* Colores según la prioridad exacta devuelta por la base de datos */
-.etiqueta-prioridad[data-prioridad="Crítica"],
-.etiqueta-prioridad[data-prioridad="critica"] {
-  background-color: #f8d7da;
-  color: #721c24;
-  border: 1px solid #f5c6cb;
-}
-
-.etiqueta-prioridad[data-prioridad="Alta"],
-.etiqueta-prioridad[data-prioridad="alta"] {
-  background-color: #ffeeba;
-  color: #856404;
-  border: 1px solid #ffeeba;
-}
-
-.etiqueta-prioridad[data-prioridad="Media"],
-.etiqueta-prioridad[data-prioridad="media"] {
-  background-color: #d1ecf1;
-  color: #0c5460;
-  border: 1px solid #bee5eb;
-}
-
-.etiqueta-prioridad[data-prioridad="Baja"],
-.etiqueta-prioridad[data-prioridad="baja"] {
-  background-color: #d4edda;
-  color: #155724;
-  border: 1px solid #c3e6cb;
 }

@@ -1,0 +1,5 @@
+vendor/
+PHP/email_config.local.php
+PHP/Clases/email_config.local.php
+generar_hash.php
+*.bak

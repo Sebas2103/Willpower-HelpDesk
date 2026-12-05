@@ -1,81 +1,123 @@
-// Enviamos la petición al archivo PHP//Desde html
-
+let myModal = null;
 const contenedorModal = document.getElementById("textoModal");
-/* const tituloModal=document.getElementById("tituloModal") */
-
-//Variables html
 const usuario = document.getElementById("usuario");
 const password = document.getElementById("password");
+const formulario = document.getElementById("loginForm");
+const selectorRol = document.getElementById("rol");
+const botonEnviar = document.getElementById("btnSubmit");
+let loginEnProceso = false;
 
-//------------|-----------------|-----------------|-----------------|-----------------|-----------------|-----------------|-----------------|-----------------|-----------------|-----------------|-----------------|-----------------|-----------------|-----------------|-----------------|-----------------|-----------------|-----------------|-----------------|-----------------|-----------------|-----------------|-----------------|-----------------|
-llamar_categorias(); // Llamamos a la función para cargar los roles al cargar la página
+document.addEventListener("DOMContentLoaded", () => {
+  myModal = new bootstrap.Modal(document.getElementById("mymodal"));
+  llamar_categorias();
+});
 
-//--------------------------------FUNCIONES---------------------------------------------
 function llamar_categorias() {
   fetch("../PHP/Clases/llamarRol.php")
-    .then((respuesta) => respuesta.json())
+    .then((respuesta) => {
+      if (!respuesta.ok) throw new Error("No se pudieron cargar los roles.");
+      return respuesta.json();
+    })
     .then((roles) => {
-  
-      //roles cadena de texto que se convierte en un objeto JSON
-      const selectRol = document.getElementById("rol");
+      selectorRol.replaceChildren(new Option("Selecciona tu rol", "", true, true));
+      selectorRol.options[0].disabled = true;
+
       roles.forEach((rol) => {
-         // Verifica que los roles se estén cargando correctamente
         const option = document.createElement("option");
         option.value = rol.id_rol;
         option.textContent = rol.nombre_rol;
-        selectRol.appendChild(option);
+        selectorRol.appendChild(option);
       });
     })
     .catch((error) => {
-      console.log("Error al cargar roles:", error);
+      console.error("Error al cargar roles:", error);
     });
 }
 
-document
-  .getElementById("loginForm")
-  .addEventListener("submit", function (event) {
-    event.preventDefault(); // Evitamos que el formulario se envíe de forma tradicional
-    validarFormulario(); // Llamamos a la función para validar el formulario
-  });
+formulario.addEventListener("submit", (event) => {
+  event.preventDefault();
+  validarFormulario();
+});
 
-  function validarFormulario() {
-  //Enviar datos al archivo php para procesar la información
-  fetch("../PHP/Clases/procesar.php", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-    body: new URLSearchParams({
-      correo: usuario.value,
-      contrasena: password.value,
-    }),
-  })
-    .then((respuesta) => respuesta.json()) // Leemos la respuesta como JSON
-    .then((datos) => { 
-      console.log(datos)
-      
-    
-/*       tituloModal.textContent=` ¡Bienvenido a Help Desk!` */
-      contenedorModal.innerHTML = `<p>${datos.mensaje}</p>`;
-      myModal.show();
-      
+async function validarFormulario() {
+  if (loginEnProceso) return;
 
-      localStorage.setItem("usuario",datos.usuario)
-      localStorage.setItem("id_usuario",datos.id_usuario)
+  const opcionRol = selectorRol.selectedOptions[0];
+  if (!opcionRol || !opcionRol.value) {
+    selectorRol.setCustomValidity("Selecciona el rol con el que deseas ingresar.");
+    selectorRol.reportValidity();
+    selectorRol.setCustomValidity("");
+    return;
+  }
 
-         // Espera 3 segundos y luego redirige
+  const rolSeleccionado = opcionRol.textContent
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLocaleLowerCase("es");
+  const destinos = [
+    { nombre: "coordinador", coincide: rolSeleccionado.includes("coordinador") },
+    { nombre: "agente", coincide: rolSeleccionado.includes("agente") },
+    { nombre: "personal", coincide: rolSeleccionado.includes("personal") },
+  ];
+  const destino = destinos.find((rol) => rol.coincide)?.nombre;
+
+  if (!destino) {
+    mostrarMensaje("Acceso Denegado", "El rol seleccionado no tiene un panel de inicio configurado.");
+    return;
+  }
+
+  loginEnProceso = true;
+  botonEnviar.disabled = true;
+  let accesoValidado = false;
+
+  try {
+    const respuesta = await fetch("../PHP/Clases/procesar.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        correo: usuario.value,
+        contrasena: password.value,
+      }),
+    });
+
+    if (!respuesta.ok) {
+      throw new Error(`El servidor respondió con estado ${respuesta.status}.`);
+    }
+
+    const datos = await respuesta.json();
+    if (!datos.bandera) {
+      mostrarMensaje("Acceso Denegado", datos.mensaje || "Usuario o contraseña incorrectos.");
+      return;
+    }
+
+    if (String(datos.id_rol) !== String(selectorRol.value)) {
+      mostrarMensaje("Acceso Denegado", "Tu cuenta no tiene asignado el rol seleccionado.");
+      return;
+    }
+
+    localStorage.setItem("usuario", datos.usuario);
+    localStorage.setItem("id_usuario", datos.id_usuario);
+    localStorage.setItem("rol", destino);
+    accesoValidado = true;
+
+    mostrarMensaje("¡Bienvenido a Help Desk!", datos.mensaje || `Bienvenido ${datos.usuario}`);
     setTimeout(() => {
-      window.location.href="../personal/index.html"
-    }, 3000);
-     
-
-
-      // Aquí puedes mostrar un mensaje en tu HTML si quieres
-    })
-    .catch((error) => {
-     /*  tituloModal.textContent=` ¡Usuario y/o contraseña incorrecto!` */
-      contenedorModal.innerHTML = `<p>No se encontro al usuario${error}</p>`;
-      myModal.show();
-    });
+      window.location.href = `../${destino}/index.html`;
+    }, 1500);
+  } catch (error) {
+    console.error("Error al validar el formulario:", error);
+    mostrarMensaje("No se pudo iniciar sesión", "Ocurrió un error al validar tus datos. Inténtalo de nuevo.");
+  } finally {
+    if (!accesoValidado) {
+      loginEnProceso = false;
+      botonEnviar.disabled = false;
+    }
+  }
 }
 
+function mostrarMensaje(titulo, mensaje) {
+  document.getElementById("tituloModal").textContent = titulo;
+  contenedorModal.textContent = mensaje;
+  myModal.show();
+}

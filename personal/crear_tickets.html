@@ -27,6 +27,7 @@
                 <strong>Willpower</strong>
                 <span>Helpdesk</span>
             </span>
+            <span class="marca-sistema__distintivo">Personal</span>
         </a>
 
         <nav class="navegacion-lateral" aria-label="Secciones del sistema">
@@ -64,35 +65,13 @@
                 <span class="usuario-navegacion__saludo">Hola,</span>
                 <strong id="nombre-usuario"></strong>
 
-                <button type="button" class="btn-cerrar-sesion" id="btn-cerrar-sesion">
+                <button type="button" onclick="cerrarsesion()" class="btn-cerrar-sesion" id="btn-cerrar-sesion">
                     Cerrar sesión
                 </button>
             </div>
         </nav>
     </header>
-     <div class="modal fade" id="mymodal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
 
-        <div class="modal-header">
-         
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-    
-        <!-- 📌 Aquí es donde JavaScript va a inyectar tu respuesta de PHP -->
-        <div class="modal-body" id="textoModal">
-          <p>Cargando información...</p>
-        </div>
-
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
- <form id="loginForm" class="login-form" action="../JS/crear_tickets.js" method="POST" novalidate>
     <main class="contenido-principal">
         <section class="cabecera-panel" aria-labelledby="titulo-panel">
             <div>
@@ -104,43 +83,30 @@
             </div>
         </section>
 
-        <form class="formulario-ticket" id="formulario-crear-ticket" method="POST">
+        <!-- Único formulario de la página -->
+        <form class="formulario-ticket" id="formulario-crear-ticket" method="POST" novalidate>
 
             <div class="campo-formulario">
-                <label for="titulo-ticket">Título del problema</label>
-                <input type="text"
-                    id="titulo-ticket"
-                    name="titulo"
-                    placeholder="Ej.: No puedo acceder al correo"
-                    required>
+                <label for="problema-ticket">Problema</label>
+                <select id="problema-ticket" name="problema" required>
+                    <option value="">Cargando problemas...</option>
+                </select>
+                <small class="texto-secundario">La categoría y prioridad se asignan automáticamente según el problema.</small>
             </div>
 
             <div class="campo-formulario">
-                <label for="descripcion-ticket">Descripción</label>
-                <textarea id="descripcion-ticket"
-                    name="descripcion"
+                <label for="prioridad-ticket">Prioridad automática</label>
+                <input id="prioridad-ticket" type="text" value="" placeholder="Se determina al seleccionar el problema" readonly>
+            </div>
+
+            <div class="campo-formulario">
+                <label for="observaciones-ticket">Observaciones (opcional)</label>
+                <textarea id="observaciones-ticket"
+                    name="observaciones"
                     rows="5"
-                    placeholder="Describe detalladamente el problema..."
-                    required></textarea>
+                    maxlength="2000"
+                    placeholder="Agrega detalles útiles, como el área, el equipo o cuándo ocurre..."></textarea>
             </div>
-
-            <div class="campos-en-linea">
-                <div class="campo-formulario">
-                    <label for="categoria-ticket">Categoría</label>
-                    <select id="categoria-ticket" name="categoria" required>
-                       
-                    </select>
-                </div>
-
-                <div class="campo-formulario">
-                    <label for="prioridad-ticket">Prioridad</label>
-                    <select id="prioridad-ticket" name="prioridad" required>
-                       
-                    </select>
-                </div>
-            </div>
-
- 
 
             <div class="modal__acciones">
                 <button type="reset" class="btn-secundario">
@@ -159,8 +125,8 @@
             <div>
                 <h2 id="titulo-resumen-ayuda">¿Necesitas ayuda?</h2>
                 <p>
-                    Describe el problema con claridad e incluye el área donde ocurre
-                    para que podamos atenderlo más rápido.
+                    Selecciona el problema de la lista. Si lo necesitas, agrega observaciones
+                    como el área, el equipo o cuándo ocurre.
                 </p>
             </div>
         </section>
@@ -188,6 +154,7 @@
         </div>
     </footer>
 
+    <!-- Único modal de la página (Bootstrap) -->
     <div class="modal fade" id="mymodal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
